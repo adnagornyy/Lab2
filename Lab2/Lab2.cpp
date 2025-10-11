@@ -1,193 +1,87 @@
-﻿//// Lab2.cpp: определяет точку входа для приложения.
-////
-//
-#include "Lab2.h"
-#include<iostream>
-#include<bitset>
-
-//
-//using namespace std;
-//
-//int main()
-//{
-//	short int leterA, bitI;
-//	cin >> leterA;
-//	cin >> bitI;
-//	std::cout << leterA << " = ";
-//	
-//	for (int i = 7; i >= 0; --i)
-//		std::cout << ((leterA >> i) & 1);
-//
-//	int bit_i = (leterA >> bitI) & 1;
-//	short Last1 = leterA >> 1;
-//	short Last2 = leterA >> 2;
-//	short Last3 = leterA >> 3;
-//
-//	if (bit_i) {
-//		std::cout << Last1 << "\n" << Last2 << "\n" << Last3 << "\n";
-//	}
-//
-//
-//    if (bitI < 0 || bitI > 15) {
-//        printf("Ошибка: i от 0 до 15!\n");
-//        return 1;
-//    }
-//
-//  
-//    // Получаем i-й бит
-//    int bit = (leterA >> bitI) & 1;
-//
-//    if (bit == 1) {
-//
-//        // Три сдвига вправо
-//
-//        short temp = leterA;
-//        for (int s = 1; s <= 3; s++) {
-//            temp = temp >> 1;
-//            printf("Сдвиг %d: %hd\n", s, temp);
-//        }
-//    }
-//    
-//
-//    // Пункт 2
-//    int N;
-//    cin >> N;
-//   
-//
-//    //switch (N) {
-//    //case 1: printf("Понедельник\n"); break;
-//    //case 2: printf("Вторник\n"); break;
-//    //case 3: printf("Среда\n"); break;
-//    //case 4: printf("Четверг\n"); break;
-//    //case 5: printf("Пятница\n"); break;
-//    //case 6: printf("Суббота\n"); break;
-//    //case 7: printf("Воскресенье\n"); break;
-//    //default: printf("Ошибка!\n"); break;
-//    //}
-//
-//    return 0;
-//}
-//	
-//	
-//	
-
-using std::cin;
-using std::cout;
-using std::endl;
+﻿#include <iostream>
+#include <bitset>
+using namespace std;
 
 int main() {
-    //1
-    unsigned short AAA;
-    unsigned short i;
-
+    setlocale(LC_ALL, "");
+    short A;
+    short i;
 
     cout << "Введите A: ";
-    cin >> AAA;
-    cout << "Введите i (нумерация с нуля): ";
+    cin >> A;
+
+    cout << "Введите номер бита i: ";
     cin >> i;
-    std::bitset<8> AAA_B = AAA;
-    std::bitset<8> ib_A = (AAA & (1 << i));
-    cout << "Введенное А:" << AAA_B << endl;
-    bool i_bit = (static_cast<unsigned short>(ib_A.to_ulong()) == 0 ? 0 : 1);
-    cout << "i-й бит числа A равен: " << i_bit << endl;
 
-    if (i_bit != 0) {
-        cout << "Введите A, B, C" << endl;
-        int A, B, C;
-        cin >> A >> B >> C;
+    // Проверка  i
+    if (i < 0 || i > 7) {
+        cout << "Ошибка, i в не диапазона 1-7" << endl;
+        return 1;
+    }
 
-        if (A < B & B < C) {
-            cout << C - B - A << endl;
+    short bit_val = (A >> i) & 1;
+    cout << A << " = " << bitset<8>(A) << endl;
+    cout << "Значение бита " << i << ": " << bit_val << endl;
+
+
+ // Пункт 1
+    if (bit_val == 1) {
+        
+        cout << "\nСдвиг вправо" << endl;
+        short t = A;
+        for (short j = 1; j <= 3; j++) {
+            t = t >> 1;
+            cout  << bitset<8>(t) << endl;
         }
-        else if (A % C == 0) {
-            cout << A / C + B << endl;
-        }
-        else {
-            cout << A + B + C << endl;
-
-        }
-
     }
     else {
-        cout << (AAA | AAA) << endl;
+        short M;
+        cout << "Введите M: ";
+        cin >> M;
+
+        if (M > 5) {
+            cout << "M больше 5 на " << (M - 5) << endl;
+        }
+        else if (M < 5) {
+            cout << "M меньше 5 на " << (5 - M) << endl;
+        }
+        else {
+            cout << "M равно 5" << endl;
+        }
     }
 
+    // Пункт 2
+    short N;
+    cout << "Введите номер дня недели: ";
+    cin >> N;
 
+   
+    switch (N) {
+    case 1:
+        cout << "Понедельник" << endl;
+        break;
+    case 2:
+        cout << "Вторник" << endl;
+        break;
+    case 3:
+        cout << "Среда" << endl;
+        break;
+    case 4:
+        cout << "Четверг" << endl;
+        break;
+    case 5:
+        cout << "Пятница" << endl;
+        break;
+    case 6:
+        cout << "Суббота" << endl;
+        break;
+    case 7:
+        cout << "Воскресенье" << endl;
+        break;
+    default:
+        cout << "Ошибка, неправильный ввод номера дня недели" << endl;
+        break;
+    }
 
-
+    return 0;
 }
-//
-//#include<iostream>
-//#include<bitset>
-//
-//using std::cin;
-//using std::cout;
-//using std::endl;
-//
-//int main() {
-//    //1
-//    unsigned short lA;
-//    unsigned short i;
-//
-//
-//    cout << "Введите A: ";
-//    cin >> lA;
-//    cout << "Введите i (нумерация с нуля): ";
-//    cin >> i;
-//    std::bitset<8> AAA_B = lA;
-//    std::bitset<8> ib_A = (lA & (1 << i));
-//    cout << "Введенное А:" << AAA_B << endl;
-//    bool i_bit = (static_cast<unsigned short>(ib_A.to_ulong()) == 0 ? 0 : 1);
-//    cout << "i-й бит числа A равен: " << i_bit << endl;
-//
-//    if (i_bit != 0) {
-//        cout << "Введите A, B, C" << endl;
-//        int A, B, C;
-//        cin >> A >> B >> C;
-//
-//        if (A < B & B < C) {
-//            cout << C - B - A << endl;
-//        }
-//        else if (A % C == 0) {
-//            cout << A / C + B << endl;
-//        }
-//        else {
-//            cout << A + B + C << endl;
-//
-//        }
-//
-//    }
-//    else {
-//        cout << (lA | lA) << endl;
-//    }
-//
-//    //2
-//    unsigned short month;
-//    cout << "Введите номер месяца, а я выведу вам количество дней в нем: " << endl;
-//    cin >> month;
-//
-//    switch (month) {
-//    case 1:
-//    case 3:
-//    case 5:
-//    case 7:
-//    case 8:
-//    case 10:
-//    case 12:
-//    {
-//        cout << "31" << endl;
-//        break;
-//    }
-//    case 2: { cout << "28" << endl;break; }
-//    case 4:
-//    case 6:
-//    case 9:
-//    case 11:
-//    { cout << "30" << endl;break; }
-//    default:cout << "Неправильно введен номер месяца" << endl;
-//    }
-//
-//
-//
-//
-//}
